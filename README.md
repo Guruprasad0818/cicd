@@ -68,6 +68,26 @@ cd services/api-gateway; npm test
 cd frontend; npm run lint; npm run build
 ```
 
+## AWS Terraform infrastructure
+
+The `terraform/` directory provisions the LifeLink VPC, bastion, ECR repository,
+private EKS cluster, and private PostgreSQL RDS instance. Terraform uses the
+standard AWS credential chain; configure AWS credentials before deployment.
+RDS generates and stores its master password in Secrets Manager.
+
+```powershell
+cd terraform
+terraform init
+terraform validate
+terraform plan
+terraform apply
+```
+
+Customize inputs with command-line `-var` options or an untracked `terraform.tfvars`
+file. The default bastion has no SSH ingress and is managed through AWS Systems
+Manager. If SSH is required, set `bastion_ssh_allowed_cidr_blocks` to trusted
+source CIDRs only. The EKS API endpoint and RDS instance are private.
+
 ## Security
 
 - JWT authentication
